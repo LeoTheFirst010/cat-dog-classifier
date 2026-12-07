@@ -5,7 +5,7 @@ from pathlib import Path
 import tensorflow as tf
 import numpy as np
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="page")
 
 # Limit upload size to 5 MB
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
