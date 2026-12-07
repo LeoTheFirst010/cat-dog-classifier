@@ -13,6 +13,7 @@ app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 # Load the trained CNN model
 MODEL_PATH = Path(__file__).parent / "model" / "cat_dog_model.keras"
 model = load_model(MODEL_PATH, compile=False)
+model.compile(run_eagerly=True, jit_compile=False)
 
 # Home page
 @app.route("/")
