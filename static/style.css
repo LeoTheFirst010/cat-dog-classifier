@@ -6,7 +6,7 @@ body {
 }
 
 header {
-    background-color: #183153;
+    background-color: darkgreen;
     color: white;
     text-align: center;
     padding: 25px;
@@ -44,7 +44,7 @@ button {
     display: block;
     width: 100%;
     padding: 12px;
-    background-color: #183153;
+    background-color: forestgreen;
     color: white;
     border: none;
     border-radius: 5px;
@@ -72,5 +72,5 @@ button:disabled {
 }
 
 .success {
-    color: #218838;
+    color: lightgreen;
 }
