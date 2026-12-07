@@ -12,8 +12,8 @@ app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 # Load the trained CNN model
 MODEL_PATH = Path(__file__).parent / "model" / "cat_dog_model.keras"
+
 model = load_model(MODEL_PATH, compile=False)
-model.compile(run_eagerly=True, jit_compile=False)
 
 # Home page
 @app.route("/")
@@ -63,7 +63,7 @@ def predict():
         image_array = np.expand_dims(image_array, axis=0)
 
         # Generate prediction
-        prediction = float(model.predict(image_array, verbose=0)[0][0])
+        prediction = float(model(image_array, training=False).numpy()[0][0])
 
         # Determine the classification
         if prediction > 0.5:
