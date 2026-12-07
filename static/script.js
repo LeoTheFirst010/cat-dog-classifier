@@ -56,6 +56,10 @@ predictButton.addEventListener("click", async () => {
             body: formData
         });
 
+        if (!response.headers.get("content-type")?.includes("application/json")) {
+        throw new Error("The server could not complete the prediction.");
+        }
+
         const data = await response.json();
 
         // Check for server errors

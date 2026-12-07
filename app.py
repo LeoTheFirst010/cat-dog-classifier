@@ -2,7 +2,6 @@ from flask import Flask, request, jsonify, render_template
 from tensorflow.keras.models import load_model
 from PIL import Image, UnidentifiedImageError
 from pathlib import Path
-import tensorflow as tf
 import numpy as np
 
 app = Flask(__name__, template_folder="page")
@@ -52,9 +51,8 @@ def predict():
             image = image.convert("RGB")
 
             # Resize image to match model input
-            image_array = tf.image.resize(
-                np.array(image), (128, 128)
-            ).numpy()
+            image = image.resize((128, 128), Image.Resampling.BILINEAR)
+            image_array = np.array(image, dtype=np.float32)
 
         # Normalize pixel values
         image_array = image_array / 255.0
