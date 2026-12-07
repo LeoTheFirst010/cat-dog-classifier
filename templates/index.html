@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cat vs Dog Classifier</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Image Classifier</h1>
+        <p>Upload an image to determine whether it is a cat or a dog.</p>
+    </header>
+
+    <main>
+
+        <div class="card">
+
+            <h2>Upload Image</h2>
+
+            <input type="file" id="imageInput" accept="image/jpeg,image/png">
+
+            <img id="imagePreview" alt="Image preview" hidden>
+
+            <button id="predictButton">Classify Image</button>
+
+            <div id="result"></div>
+
+        </div>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
