@@ -1,5 +1,6 @@
 Flask
-tensorflow
+tensorflow==2.22.0; sys_platform != "linux"
+tensorflow-cpu==2.22.0; sys_platform == "linux"
 numpy
 Pillow
 gunicorn
